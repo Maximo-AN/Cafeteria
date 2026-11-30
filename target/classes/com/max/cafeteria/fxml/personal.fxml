@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@../css/cafeteria.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafeteria.controlador.PersonalController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="navbar">
+         <children>
+            <Button mnemonicParsing="false" onAction="#volverAVentas" styleClass="btn-nav" text="⬅ Volver al POS" />
+            <Label styleClass="brand-title" text="Administración de Empleados y Usuarios" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TabPane fx:id="tabPanePersonal" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab text="Empleados">
+               <content>
+                  <VBox spacing="14.0">
+                     <padding><Insets bottom="16.0" left="20.0" right="20.0" top="16.0" /></padding>
+                     <children>
+                        <VBox spacing="10.0" styleClass="card">
+                           <children>
+                              <Label styleClass="section-title" text="Registro y Edición de Empleados" />
+                              <GridPane hgap="12.0" vgap="6.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="28.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="40.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="32.0" />
+                                 </columnConstraints>
+                                 <rowConstraints><RowConstraints minHeight="18.0" /><RowConstraints minHeight="36.0" /></rowConstraints>
+                                 <children>
+                                    <Label styleClass="field-label" text="RFC *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtRfc" promptText="Ej. GERE950512BBB" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="field-label" text="Nombre Completo *" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtNombreEmp" promptText="Nombre del empleado" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="field-label" text="Usuario de Acceso" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cboUsuarioAsignado" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                              <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#limpiarEmpleado" styleClass="btn-secundario" text="Limpiar" />
+                                    <Button mnemonicParsing="false" onAction="#eliminarEmpleado" styleClass="btn-peligro" text="Eliminar" />
+                                    <Button mnemonicParsing="false" onAction="#actualizarEmpleado" text="Actualizar" />
+                                    <Button mnemonicParsing="false" onAction="#guardarEmpleado" styleClass="btn-exito" text="+ Guardar Empleado" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                           <children>
+                              <TableView fx:id="tablaEmpleados" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colRfc" prefWidth="180.0" text="RFC" />
+                                    <TableColumn fx:id="colNombreEmp" prefWidth="300.0" text="Nombre" />
+                                    <TableColumn fx:id="colIdUserEmp" prefWidth="120.0" style="-fx-alignment: CENTER;" text="ID Usuario" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <Tab fx:id="tabUsuarios" text="Usuarios y Roles (Solo Admin)">
+               <content>
+                  <VBox spacing="14.0">
+                     <padding><Insets bottom="16.0" left="20.0" right="20.0" top="16.0" /></padding>
+                     <children>
+                        <VBox spacing="10.0" styleClass="card">
+                           <children>
+                              <Label styleClass="section-title" text="Control de Cuentas y Permisos Fijos" />
+                              <GridPane hgap="12.0" vgap="6.0">
+                                 <columnConstraints>
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="34.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.0" />
+                                    <ColumnConstraints hgrow="ALWAYS" percentWidth="33.0" />
+                                 </columnConstraints>
+                                 <rowConstraints><RowConstraints minHeight="18.0" /><RowConstraints minHeight="36.0" /></rowConstraints>
+                                 <children>
+                                    <Label styleClass="field-label" text="Usuario *" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                    <TextField fx:id="txtUser" promptText="Ej. cajero2" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="field-label" text="Contraseña *" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                    <PasswordField fx:id="txtPass" promptText="••••••••" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                                    <Label styleClass="field-label" text="Rol (Permisos Fijos) *" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                                    <ComboBox fx:id="cboRol" maxWidth="Infinity" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                                 </children>
+                              </GridPane>
+                              <HBox alignment="CENTER_RIGHT" spacing="10.0">
+                                 <children>
+                                    <Button mnemonicParsing="false" onAction="#limpiarUsuario" styleClass="btn-secundario" text="Limpiar" />
+                                    <Button mnemonicParsing="false" onAction="#eliminarUsuario" styleClass="btn-peligro" text="Eliminar" />
+                                    <Button mnemonicParsing="false" onAction="#actualizarUsuario" text="Actualizar" />
+                                    <Button mnemonicParsing="false" onAction="#guardarUsuario" styleClass="btn-exito" text="+ Crear Usuario" />
+                                 </children>
+                              </HBox>
+                           </children>
+                        </VBox>
+                        <VBox styleClass="card" VBox.vgrow="ALWAYS">
+                           <children>
+                              <TableView fx:id="tablaUsuarios" VBox.vgrow="ALWAYS">
+                                 <columns>
+                                    <TableColumn fx:id="colIdUser" prefWidth="80.0" style="-fx-alignment: CENTER;" text="ID" />
+                                    <TableColumn fx:id="colUsername" prefWidth="240.0" text="Usuario" />
+                                    <TableColumn fx:id="colRolUser" prefWidth="180.0" style="-fx-alignment: CENTER;" text="Rol" />
+                                 </columns>
+                              </TableView>
+                           </children>
+                        </VBox>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>

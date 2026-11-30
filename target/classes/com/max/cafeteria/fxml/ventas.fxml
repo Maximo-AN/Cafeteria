@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@../css/cafeteria.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafeteria.controlador.VentasController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="navbar">
+         <children>
+            <VBox>
+               <children>
+                  <Label styleClass="brand-title" text="☕ Espresso &amp; Crema | POS" />
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label fx:id="lblUsuarioActivo" styleClass="brand-subtitle" text="Empleado" />
+                        <Label fx:id="lblRolActivo" styleClass="badge-rol" text="ROL" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnNavProductos" mnemonicParsing="false" onAction="#irAProductos" styleClass="btn-nav" text="📋 Productos" />
+            <Button fx:id="btnNavPersonal" mnemonicParsing="false" onAction="#irAPersonal" styleClass="btn-nav" text="👥 Personal y Usuarios" />
+            <Button fx:id="btnNavHistorial" mnemonicParsing="false" onAction="#irAHistorial" styleClass="btn-nav" text="📊 Historial Ventas" />
+            <Button mnemonicParsing="false" onAction="#cerrarSesion" styleClass="btn-peligro" text="Salir" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <HBox spacing="16.0">
+         <padding>
+            <Insets bottom="16.0" left="18.0" right="18.0" top="16.0" />
+         </padding>
+         <children>
+            <!-- IZQUIERDA: MENÚ RÁPIDO POR TARJETAS -->
+            <VBox spacing="12.0" styleClass="card" HBox.hgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <Label styleClass="section-title" text="Menú Rápido (1 clic agrega al pedido)" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <TextField fx:id="txtBuscarMenu" prefWidth="220.0" promptText="Buscar bebida o postre..." />
+                     </children>
+                  </HBox>
+                  <HBox spacing="8.0">
+                     <children>
+                        <Button mnemonicParsing="false" onAction="#filtrarTodas" styleClass="btn-categoria" text="Todas" />
+                        <Button mnemonicParsing="false" onAction="#filtrarCaliente" styleClass="btn-categoria" text="Café Caliente" />
+                        <Button mnemonicParsing="false" onAction="#filtrarFrias" styleClass="btn-categoria" text="Bebidas Frías" />
+                        <Button mnemonicParsing="false" onAction="#filtrarReposteria" styleClass="btn-categoria" text="Repostería" />
+                     </children>
+                  </HBox>
+                  <ScrollPane fitToWidth="true" style="-fx-background-color: transparent;" VBox.vgrow="ALWAYS">
+                     <content>
+                        <FlowPane fx:id="flowProductos" hgap="12.0" vgap="12.0">
+                           <padding><Insets bottom="6.0" left="4.0" right="4.0" top="6.0" /></padding>
+                        </FlowPane>
+                     </content>
+                  </ScrollPane>
+               </children>
+            </VBox>
+
+            <!-- DERECHA: COMANDA ACTIVA Y COBRO -->
+            <VBox minWidth="360.0" prefWidth="400.0" spacing="10.0" styleClass="card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="section-title" text="Comanda Actual" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button mnemonicParsing="false" onAction="#limpiarComanda" styleClass="btn-secundario" text="Limpiar" />
+                     </children>
+                  </HBox>
+
+                  <TableView fx:id="tablaComanda" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colProd" prefWidth="150.0" text="Producto" />
+                        <TableColumn fx:id="colCant" prefWidth="55.0" style="-fx-alignment: CENTER;" text="Cant." />
+                        <TableColumn fx:id="colPrecio" prefWidth="70.0" style="-fx-alignment: CENTER-RIGHT;" text="P. Unit." />
+                        <TableColumn fx:id="colSub" prefWidth="80.0" style="-fx-alignment: CENTER-RIGHT;" text="Subtotal" />
+                     </columns>
+                  </TableView>
+
+                  <HBox alignment="CENTER" spacing="8.0">
+                     <children>
+                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#sumarCantidad" styleClass="btn-secundario" text="+ 1" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#restarCantidad" styleClass="btn-secundario" text="- 1" HBox.hgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#quitarSeleccionado" styleClass="btn-peligro" text="Quitar" HBox.hgrow="ALWAYS" />
+                     </children>
+                  </HBox>
+
+                  <Separator />
+
+                  <HBox alignment="CENTER_LEFT" spacing="8.0">
+                     <children>
+                        <Label styleClass="field-label" text="Propina:" />
+                        <TextField fx:id="txtPropina" prefWidth="85.0" text="0" />
+                        <Button mnemonicParsing="false" onAction="#propinaDiez" styleClass="btn-secundario" text="10%" />
+                        <Button mnemonicParsing="false" onAction="#propinaQuince" styleClass="btn-secundario" text="15%" />
+                     </children>
+                  </HBox>
+
+                  <HBox><children><Label styleClass="field-label" text="Subtotal:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblSubtotal" styleClass="field-label" text="0.00" /></children></HBox>
+                  <HBox><children><Label styleClass="field-label" text="Propina:" /><Region HBox.hgrow="ALWAYS" /><Label fx:id="lblPropina" styleClass="field-label" text="0.00" /></children></HBox>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="section-title" text="TOTAL:" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblTotal" styleClass="total-banner" text="0.00" />
+                     </children>
+                  </HBox>
+
+                  <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#cobrarVenta" prefHeight="44.0" styleClass="btn-exito" text="✔ COBRAR Y REGISTRAR VENTA" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </center>
+</BorderPane>

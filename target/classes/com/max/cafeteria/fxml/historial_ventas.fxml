@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane stylesheets="@../css/cafeteria.css" xmlns="http://javafx.com/javafx/13" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.cafeteria.controlador.HistorialVentasController">
+   <top>
+      <HBox alignment="CENTER_LEFT" spacing="14.0" styleClass="navbar">
+         <children>
+            <Button mnemonicParsing="false" onAction="#volverAVentas" styleClass="btn-nav" text="⬅ Volver al POS" />
+            <Label styleClass="brand-title" text="Historial de Ventas y Propinas" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox spacing="12.0">
+         <padding><Insets bottom="16.0" left="20.0" right="20.0" top="14.0" /></padding>
+         <children>
+            <HBox spacing="14.0">
+               <children>
+                  <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="field-label" text="INGRESOS TOTALES" />
+                        <Label fx:id="lblTotalIngresos" styleClass="total-banner" text="0.00" />
+                     </children>
+                  </VBox>
+                  <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="field-label" text="PROPINAS ACUMULADAS" />
+                        <Label fx:id="lblTotalPropinas" styleClass="section-title" style="-fx-font-size: 26px;" text="0.00" />
+                     </children>
+                  </VBox>
+                  <VBox styleClass="card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label styleClass="field-label" text="REGISTROS DE VENTA" />
+                        <Label fx:id="lblTotalRegistros" styleClass="section-title" style="-fx-font-size: 26px;" text="0" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+
+            <!-- Barra de Filtros -->
+            <VBox spacing="8.0" styleClass="card">
+               <children>
+                  <HBox alignment="CENTER_LEFT" spacing="10.0">
+                     <children>
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="field-label" text="Empleado" />
+                              <ComboBox fx:id="cboFiltroEmpleado" maxWidth="Infinity" promptText="Todos los empleados" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="3.0" prefWidth="155.0">
+                           <children>
+                              <Label styleClass="field-label" text="Periodo rápido" />
+                              <ComboBox fx:id="cboFiltroPeriodo" maxWidth="Infinity" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="3.0" prefWidth="135.0">
+                           <children>
+                              <Label styleClass="field-label" text="Desde" />
+                              <DatePicker fx:id="dpDesde" maxWidth="Infinity" promptText="Fecha inicio" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="3.0" prefWidth="135.0">
+                           <children>
+                              <Label styleClass="field-label" text="Hasta" />
+                              <DatePicker fx:id="dpHasta" maxWidth="Infinity" promptText="Fecha fin" />
+                           </children>
+                        </VBox>
+                        <VBox spacing="3.0" HBox.hgrow="ALWAYS">
+                           <children>
+                              <Label styleClass="field-label" text="Buscar producto / ID" />
+                              <TextField fx:id="txtBuscarVenta" promptText="Ej. Frappé, Capuchino, #2..." />
+                           </children>
+                        </VBox>
+                     </children>
+                  </HBox>
+                  <HBox alignment="CENTER_LEFT" spacing="14.0">
+                     <children>
+                        <CheckBox fx:id="chkSoloConPropina" text="Mostrar solo ventas con propina" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label style="-fx-text-fill: #7a685d; -fx-font-size: 11px;" text="Tip: Doble clic en una venta para ver el ticket completo" />
+                        <Button mnemonicParsing="false" onAction="#limpiarFiltros" text="Limpiar filtros" />
+                     </children>
+                  </HBox>
+               </children>
+            </VBox>
+
+            <VBox spacing="10.0" styleClass="card" VBox.vgrow="ALWAYS">
+               <children>
+                  <HBox alignment="CENTER_LEFT">
+                     <children>
+                        <Label styleClass="section-title" text="Detalle de Ventas Registradas" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Button fx:id="btnEliminarVenta" mnemonicParsing="false" onAction="#eliminarVentaSeleccionada" styleClass="btn-peligro" text="Cancelar / Eliminar Venta" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tablaHistorial" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colId" prefWidth="50.0" style="-fx-alignment: CENTER;" text="ID" />
+                        <TableColumn fx:id="colProd" prefWidth="210.0" text="Productos" />
+                        <TableColumn fx:id="colEmp" prefWidth="130.0" style="-fx-alignment: CENTER;" text="RFC Empleado" />
+                        <TableColumn fx:id="colCant" prefWidth="55.0" style="-fx-alignment: CENTER;" text="Cant." />
+                        <TableColumn fx:id="colSub" prefWidth="85.0" style="-fx-alignment: CENTER-RIGHT;" text="Subtotal" />
+                        <TableColumn fx:id="colProp" prefWidth="85.0" style="-fx-alignment: CENTER-RIGHT;" text="Propina" />
+                        <TableColumn fx:id="colTot" prefWidth="90.0" style="-fx-alignment: CENTER-RIGHT;" text="Total" />
+                        <TableColumn fx:id="colFecha" prefWidth="145.0" style="-fx-alignment: CENTER;" text="Fecha y Hora" />
+                     </columns>
+                  </TableView>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </center>
+</BorderPane>
