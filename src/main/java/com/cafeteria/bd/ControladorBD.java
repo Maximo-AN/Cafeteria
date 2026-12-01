@@ -17,10 +17,17 @@ public class ControladorBD {
     private static final String URL = "jdbc:sqlite:" + ARCHIVO_BD;
     private static final String CLASE_DRIVER = "org.sqlite.JDBC";
 
+    private static final String CARPETA_DATOS = System.getProperty("user.home")
+            + File.separator + "CafeteriaDatos";
+
     private ControladorBD() {
         try {
+            File dir = new File(CARPETA_DATOS);
+            if (!dir.exists()) {
+                dir.mkdirs();
+            }
             Class.forName(CLASE_DRIVER);
-            System.out.println("[ControladorBD] SQLite listo en: " + new File(ARCHIVO_BD).getAbsolutePath());
+            System.out.println("[ControladorBD] SQLite listo en: " + ARCHIVO_BD);
         } catch (ClassNotFoundException e) {
             System.err.println("[ControladorBD] Error cargando driver SQLite: " + e.getMessage());
         }
