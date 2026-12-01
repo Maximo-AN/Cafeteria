@@ -13,12 +13,13 @@ import java.util.List;
 public class ControladorBD {
 
     private static ControladorBD instancia;
-    private static final String ARCHIVO_BD = "cafeteria.db";
-    private static final String URL = "jdbc:sqlite:" + ARCHIVO_BD;
-    private static final String CLASE_DRIVER = "org.sqlite.JDBC";
-
     private static final String CARPETA_DATOS = System.getProperty("user.home")
             + File.separator + "CafeteriaDatos";
+    private static final String ARCHIVO_BD = CARPETA_DATOS
+        + File.separator + "cafeteria.db";
+    private static final String URL = "jdbc:sqlite:" + ARCHIVO_BD;
+    private static final String CLASE_DRIVER = "org.sqlite.JDBC";
+    
 
     private ControladorBD() {
         try {
